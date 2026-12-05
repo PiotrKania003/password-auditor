@@ -1,5 +1,5 @@
-from Crypto.Hash import MD4, SHA1
-
+from Crypto.Hash import MD4
+import hashlib
 
 def test_MD4hashing():
     pwd = "password".encode("utf-16-le")
@@ -8,5 +8,5 @@ def test_MD4hashing():
 
 def test_SHA1hashing():
     pwd = "password".encode("utf-8")
-    sha1 = SHA1.new(pwd).hexdigest()
+    sha1 = hashlib.new("sha1", pwd).hexdigest()
     assert sha1 == "5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8"
