@@ -1,3 +1,4 @@
+import string
 from enum import Enum
 
 class RiskCategory(Enum):

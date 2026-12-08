@@ -11,5 +11,7 @@ import pytest
     (True, None, None),
     (False, None, None)
 ])
+
 def test_classifier(is_cracked, hibp_count, expected):
     assert classify_risk(is_cracked, hibp_count) == expected
+
