@@ -1,3 +1,4 @@
+import math
 import string
 
 def classify_char(char):
@@ -28,3 +29,9 @@ def class_sum(classes):
         if state == "special":
             total += 33
     return total
+
+def calculate_entropy(password):
+    if len(password) == 0:
+        return 0.0
+    else:
+       return len(password) * math.log2(class_sum(classify_password(password)))

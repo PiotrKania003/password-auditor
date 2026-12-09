@@ -1,4 +1,4 @@
-from pwaudit.entropy import classify_char, classify_password, class_sum
+from pwaudit.entropy import classify_char, classify_password, class_sum, calculate_entropy
 import pytest
 
 @pytest.mark.parametrize("char, expected", [
@@ -39,3 +39,20 @@ def test_classify_password(password, expected):
 ])
 def test_class_sum(password, expected):
     assert class_sum(classify_password(password)) == expected
+
+@pytest.mark.parametrize("password, expected", [
+    ("password", 37.603),
+    ("passWORD", 45.603),
+    ("pass1234", 41.359),
+    ("pass12@@", 48.868),
+    ("paSS12@@", 52.559),
+    ("ąąąąąąąą", 40.355),
+    ("", 0),
+    ("@@@", 15.133),
+    ("a", 4.700),
+    ("aaAA", 22.802),
+    ("pA1@", 26.279),
+    ("12345678", 26.575)
+])
+def test_calculate_entropy(password, expected):
+    assert calculate_entropy(password) == pytest.approx(expected, abs=0.001)
