@@ -36,7 +36,7 @@ def detect_algorithm(hash_value):
         return Algorithm.SHA1
     return None
 
-def parse_line(line, line_number):
+def parse_line(line, line_number, forced=None):
     value = line.strip()
     if value == "":
         return None
@@ -49,8 +49,22 @@ def parse_line(line, line_number):
         hash_value = parts[0].lower()
     algorithm = detect_algorithm(hash_value)
     if not hexdigits_checker(hash_value):
-        return LoadError(line_number, line[:50], "Provided string is not a hash")
+        return LoadError(line_number, value[:50], "Provided string is not a hash")
     if algorithm is None:
-        return LoadError(line_number, line[:50], "Provided hash is not supported")
+        return LoadError(line_number, value[:50], "Provided hash is not supported")
+    if forced is not None:
+        if forced != algorithm:
+            return LoadError(line_number, value[:50], "Detected algorithm do not match forced one")
     return HashRecord(line_number, username, hash_value, algorithm)
 
+def load_file(file_path, forced=None):
+    records = []
+    errors = []
+    with open(file_path, encoding="utf-8-sig", errors="replace") as f:
+        for number, line in enumerate(f, start=1):
+            parsed = parse_line(line, number, forced)
+            if isinstance(parsed, LoadError):
+                errors.append(parsed)
+            if isinstance(parsed, HashRecord):
+                records.append(parsed)
+    return records, errors
