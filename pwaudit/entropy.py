@@ -3,11 +3,11 @@ import string
 from enum import Enum
 
 class EntropyCategory(Enum):
-    BARDZO_SLABA = "Bardzo słaba"
-    SLABA = "Słaba"
-    UMIARKOWANA = "Umiarkowana"
-    SILNA = "Silna"
-    BARDZO_SILNA = "Bardzo silna"
+    VERY_WEAK = "Very weak"
+    WEAK = "Weak"
+    MODERATE = "Moderate"
+    STRONG = "Strong"
+    VERY_STRONG = "Very strong"
 
 def classify_char(char):
     if char in string.ascii_uppercase:
@@ -45,11 +45,11 @@ def calculate_entropy(password):
 
 def classify_entropy(value):
     if value < 28:
-        return EntropyCategory.BARDZO_SLABA
+        return EntropyCategory.VERY_WEAK
     elif 28 <= value < 36:
-        return EntropyCategory.SLABA
+        return EntropyCategory.WEAK
     elif 36 <= value < 60:
-        return EntropyCategory.UMIARKOWANA
+        return EntropyCategory.MODERATE
     elif 60 <= value < 128:
-        return EntropyCategory.SILNA
-    return EntropyCategory.BARDZO_SILNA
+        return EntropyCategory.STRONG
+    return EntropyCategory.VERY_STRONG

@@ -5,23 +5,23 @@ from pwaudit.classifier import RiskCategory
 
 @pytest.mark.parametrize("password, is_cracked, hibp_count, risk, bits, entropy", [
     ("password", True, 9659354,
-     RiskCategory.KRYTYCZNE, 37.6035, EntropyCategory.UMIARKOWANA),
+     RiskCategory.CRITICAL, 37.6035, EntropyCategory.MODERATE),
     ("password", True, 0,
-     RiskCategory.SLABE, 37.6035, EntropyCategory.UMIARKOWANA),
+     RiskCategory.WEAK, 37.6035, EntropyCategory.MODERATE),
     (None, False, 0,
-     RiskCategory.BRAK_DOPASOWAN, None, None),
+     RiskCategory.NO_MATCH, None, None),
     (None, False, 5,
-     RiskCategory.SKOMPROMITOWANE, None, None),
+     RiskCategory.COMPROMISED, None, None),
     ("password", True, None,
-     None, 37.6035, EntropyCategory.UMIARKOWANA),
+     None, 37.6035, EntropyCategory.MODERATE),
     (None, False, None,
      None, None, None),
     ("Literabe32!", False, 0,
-     RiskCategory.BRAK_DOPASOWAN, 65.6986, EntropyCategory.SILNA),
+     RiskCategory.NO_MATCH, 65.6986, EntropyCategory.STRONG),
     ("Literabe32!", False, 5,
-     RiskCategory.SKOMPROMITOWANE, 65.6986, EntropyCategory.SILNA),
+     RiskCategory.COMPROMISED, 65.6986, EntropyCategory.STRONG),
     ("", False, 0,
-     RiskCategory.BRAK_DOPASOWAN, 0, EntropyCategory.BARDZO_SLABA)
+     RiskCategory.NO_MATCH, 0, EntropyCategory.VERY_WEAK)
 ])
 def test_analyze(password, is_cracked, hibp_count, risk, bits, entropy):
     result = analyze(password, is_cracked, hibp_count)

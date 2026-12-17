@@ -58,16 +58,16 @@ def test_calculate_entropy(password, expected):
     assert calculate_entropy(password) == pytest.approx(expected, abs=0.001)
 
 @pytest.mark.parametrize("value, expected", [
-    (0, EntropyCategory.BARDZO_SLABA),
-    (27.9, EntropyCategory.BARDZO_SLABA),
-    (28, EntropyCategory.SLABA),
-    (35.9, EntropyCategory.SLABA),
-    (36, EntropyCategory.UMIARKOWANA),
-    (59.9, EntropyCategory.UMIARKOWANA),
-    (60, EntropyCategory.SILNA),
-    (127.9, EntropyCategory.SILNA),
-    (128, EntropyCategory.BARDZO_SILNA),
-    (256, EntropyCategory.BARDZO_SILNA)
+    (0, EntropyCategory.VERY_WEAK),
+    (27.9, EntropyCategory.VERY_WEAK),
+    (28, EntropyCategory.WEAK),
+    (35.9, EntropyCategory.WEAK),
+    (36, EntropyCategory.MODERATE),
+    (59.9, EntropyCategory.MODERATE),
+    (60, EntropyCategory.STRONG),
+    (127.9, EntropyCategory.STRONG),
+    (128, EntropyCategory.VERY_STRONG),
+    (256, EntropyCategory.VERY_STRONG)
 ])
 def test_classify_entropy(value, expected):
     assert classify_entropy(value) == expected
