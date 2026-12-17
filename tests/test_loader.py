@@ -64,7 +64,7 @@ def test_parse_line(line, line_number, expected):
     ("8846f7eaee8fb117ad06bdd830b7586c", 3, Algorithm.SHA1,
      LoadError(3, "8846f7eaee8fb117ad06bdd830b7586c", "Detected algorithm do not match forced one"))
 ])
-def test_parse_line(line, line_number, forced, expected):
+def test_parse_line_forced(line, line_number, forced, expected):
     assert parse_line(line, line_number, forced) == expected
 
 
