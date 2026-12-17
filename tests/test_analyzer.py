@@ -16,9 +16,9 @@ from pwaudit.classifier import RiskCategory
      None, 37.6035, EntropyCategory.UMIARKOWANA),
     (None, False, None,
      None, None, None),
-    ("Kanapka12@", False, 0,
+    ("Literabe32!", False, 0,
      RiskCategory.BRAK_DOPASOWAN, 65.6986, EntropyCategory.SILNA),
-    ("Kanapka12@", False, 5,
+    ("Literabe32!", False, 5,
      RiskCategory.SKOMPROMITOWANE, 65.6986, EntropyCategory.SILNA),
     ("", False, 0,
      RiskCategory.BRAK_DOPASOWAN, 0, EntropyCategory.BARDZO_SLABA)
