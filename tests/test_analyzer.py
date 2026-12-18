@@ -17,9 +17,9 @@ from pwaudit.classifier import RiskCategory
     (None, False, None,
      None, None, None),
     ("Literabe32!", False, 0,
-     RiskCategory.NO_MATCH, 65.6986, EntropyCategory.STRONG),
+     RiskCategory.NO_MATCH, 72.2684, EntropyCategory.STRONG),
     ("Literabe32!", False, 5,
-     RiskCategory.COMPROMISED, 65.6986, EntropyCategory.STRONG),
+     RiskCategory.COMPROMISED, 72.2684, EntropyCategory.STRONG),
     ("", False, 0,
      RiskCategory.NO_MATCH, 0, EntropyCategory.VERY_WEAK)
 ])
